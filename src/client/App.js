@@ -1,9 +1,9 @@
-import React, { Component } from 'react'
-import styled, { createGlobalStyle } from 'styled-components'
+import React, { Component } from "react";
+import styled, { createGlobalStyle } from "styled-components";
 
-import theme from 'theme'
+import theme from "theme";
 
-import AllFiles from 'routes/AllFiles'
+import AllFiles from "routes/AllFiles";
 
 const GlobalStyle = createGlobalStyle`
   body {
@@ -16,23 +16,23 @@ const GlobalStyle = createGlobalStyle`
       box-sizing: border-box;
     }
   }
-`
+`;
 
 const AppContainer = styled.div`
   max-width: 600px;
   margin: 0 auto;
   padding: 50px 20px;
-`
+`;
 
 class App extends Component {
-  render () {
-    return (
-      <AppContainer>
-        <GlobalStyle />
-        <AllFiles />
-      </AppContainer>
-    )
-  }
+	render() {
+		return (
+			<AppContainer>
+				<GlobalStyle />
+				<AllFiles />
+			</AppContainer>
+		);
+	}
 }
 
-export default App
+export default App;

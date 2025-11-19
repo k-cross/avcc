@@ -1,12 +1,12 @@
-const path = require('path')
-const appModulePath = require('app-module-path')
+const path = require("path");
+const appModulePath = require("app-module-path");
 
-const { configure } = require('enzyme')
-const Adapter = require('@cfaester/enzyme-adapter-react-18').default
+const { configure } = require("enzyme");
+const Adapter = require("@cfaester/enzyme-adapter-react-18").default;
 
-require('./dom')
+require("./dom");
 
-configure({ adapter: new Adapter() })
+configure({ adapter: new Adapter() });
 
-appModulePath.addPath(path.join(__dirname, '..', '..', 'src', 'client'))
-appModulePath.addPath(path.join(__dirname, '..', '..', 'src'))
+appModulePath.addPath(path.join(__dirname, "..", "..", "src", "client"));
+appModulePath.addPath(path.join(__dirname, "..", "..", "src"));

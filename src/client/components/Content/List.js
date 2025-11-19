@@ -1,12 +1,12 @@
-import _ from 'lodash'
-import React from 'react'
-import PropTypes from 'prop-types'
-import styled from 'styled-components'
+import _ from "lodash";
+import React from "react";
+import PropTypes from "prop-types";
+import styled from "styled-components";
 
-import theme from 'theme'
+import theme from "theme";
 
 export const ListContainer = styled.div`
-`
+`;
 
 const ListItem = styled.div`
   display: flex;
@@ -24,7 +24,7 @@ const ListItem = styled.div`
       margin-right: 0;
     }
   }
-`
+`;
 
 const Actions = styled.div`
   display: flex;
@@ -54,28 +54,26 @@ const Actions = styled.div`
       fill: ${theme.colors.textColor};
     }
   }
-`
+`;
 
 class List extends React.Component {
-  render () {
-    const { renderItem, items, ...others } = this.props
-    return (
-      <ListContainer {...others}>
-        {_.map(items, (item, i) => (
-          <ListItem key={i}>
-            {renderItem(item, i)}
-          </ListItem>
-        ))}
-      </ListContainer>
-    )
-  }
+	render() {
+		const { renderItem, items, ...others } = this.props;
+		return (
+			<ListContainer {...others}>
+				{_.map(items, (item, i) => (
+					<ListItem key={i}>{renderItem(item, i)}</ListItem>
+				))}
+			</ListContainer>
+		);
+	}
 }
 
 List.propTypes = {
-  items: PropTypes.array.isRequired,
-  renderItem: PropTypes.func.isRequired,
-}
+	items: PropTypes.array.isRequired,
+	renderItem: PropTypes.func.isRequired,
+};
 
-List.Actions = Actions
+List.Actions = Actions;
 
-export default List
+export default List;
