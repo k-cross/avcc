@@ -48,11 +48,10 @@ function buildRoutes(router) {
 
 function getUniqueName(name) {
 	// return early with same name if no match
-	console.log(name)
-	const n = db.instance
-		.prepare(`SELECT filename FROM files WHERE filename = '${name}'`)
-		.get();
-	if (n === undefined) {
+	let n = db.instance
+		.prepare(`SELECT count(id) AS amt FROM files WHERE filename = ?`)
+		.get(name);
+	if (n.amt === 0) {
 		return name;
 	}
 
@@ -67,31 +66,15 @@ function getUniqueName(name) {
 		ext = ns[1];
 	}
 
-	// get all similar name references
-	const similarNames = db.instance
-		.prepare(`SELECT filename FROM files WHERE filename LIKE '${uname}%'`)
-		.all();
-
-	// get numbers inside ()
-	const numbers = similarNames.map((str) => {
-		const match = str.match(/\((\d+)\)/);
-		return match ? parseInt(match[1], 10) : NaN;
-	});
-
-	// find max value
-	let maxValue = numbers[0];
-
-	numbers.forEach((num, _i) => {
-		if (num > maxValue) {
-			maxValue = num;
-		}
-	});
+	n = db.instance
+		.prepare(`SELECT count(id) AS amt FROM files WHERE filename LIKE '${uname}%'`)
+		.get();
 
 	let fullName;
 	if (ext) {
-		fullName = `${uname}(${maxValue + 1}).${ext}`;
+		fullName = `${uname}(${n.amt}).${ext}`;
 	} else {
-		fullName = `${uname}(${maxValue + 1})`;
+		fullName = `${uname}(${n.amt})`;
 	}
 	return fullName;
 }
