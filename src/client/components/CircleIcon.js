@@ -1,15 +1,15 @@
-import _ from 'lodash'
-import React from 'react'
-import PropTypes from 'prop-types'
-import styled from 'styled-components'
+import _ from "lodash";
+import React from "react";
+import PropTypes from "prop-types";
+import styled from "styled-components";
 
-import theme from 'theme'
+import theme from "theme";
 
 const sizes = {
-  large: { background: 34, icon: 16 },
-  medium: { background: 28, icon: parseFloat(448 / 34) },
-  small: { background: 20, icon: 10 },
-}
+	large: { background: 34, icon: 16 },
+	medium: { background: 28, icon: parseFloat(448 / 34) },
+	small: { background: 20, icon: 10 },
+};
 
 const whiteSVG = `
   svg {
@@ -17,7 +17,7 @@ const whiteSVG = `
       fill: white;
     }
   }
-`
+`;
 
 const Container = styled.div`
   border-radius: 50%;
@@ -52,28 +52,30 @@ const Container = styled.div`
     }
   `}
 
-  ${({ type }) => type === 'success' && `
+  ${({ type }) =>
+		type === "success" &&
+		`
     color: white;
     background: ${theme.colors.green};
     ${whiteSVG}
   `}
-`
+`;
 
 const CircleIcon = ({ children, size, type }) => (
-  <Container size={size} type={type}>
-    {children}
-  </Container>
-)
+	<Container size={size} type={type}>
+		{children}
+	</Container>
+);
 
 CircleIcon.defaultProps = {
-  size: 'large',
-  type: 'default',
-}
+	size: "large",
+	type: "default",
+};
 
 CircleIcon.propTypes = {
-  children: PropTypes.node,
-  size: PropTypes.oneOf(_.keys(sizes)),
-  type: PropTypes.oneOf(['default', 'success']),
-}
+	children: PropTypes.node,
+	size: PropTypes.oneOf(_.keys(sizes)),
+	type: PropTypes.oneOf(["default", "success"]),
+};
 
-export default CircleIcon
+export default CircleIcon;

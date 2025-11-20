@@ -1,18 +1,18 @@
-import React from 'react'
-import PropTypes from 'prop-types'
-import styled from 'styled-components'
+import React from "react";
+import PropTypes from "prop-types";
+import styled from "styled-components";
 
-import theme from 'theme'
+import theme from "theme";
 
-const transition = '.3s cubic-bezier(.645,.045,.355,1)'
+const transition = ".3s cubic-bezier(.645,.045,.355,1)";
 
 const buttonVariantSolid = ({
-  color,
-  colorHover,
-  colorDisabled,
-  background,
-  backgroundHover,
-  opacityDisabled,
+	color,
+	colorHover,
+	colorDisabled,
+	background,
+	backgroundHover,
+	opacityDisabled,
 }) => `
   color: ${color};
   background-color: ${background};
@@ -45,52 +45,70 @@ const buttonVariantSolid = ({
   &.disabled:hover {
     color: ${colorDisabled || color};
     background-color: ${background};
-    opacity: ${opacityDisabled || '.5'};
+    opacity: ${opacityDisabled || ".5"};
   }
-`
+`;
 
 const buttonStyles = ({ size, type, toolbar, colorDisabled }) => `
   font-size: ${theme.fontSizes[40]}px;
   border-color: transparent !important;
 
   ${buttonVariantSolid({
-    color: 'white',
-    background: theme.colors.blacks[50],
-    backgroundHover: theme.colors.blacks[40],
-  })};
+		color: "white",
+		background: theme.colors.blacks[50],
+		backgroundHover: theme.colors.blacks[40],
+	})};
 
-  ${type === 'cta' && buttonVariantSolid({
-    color: theme.colors.blacks[50],
-    background: theme.colors.green,
-    backgroundHover: theme.colors.greens[40],
-  })};
+  ${
+		type === "cta" &&
+		buttonVariantSolid({
+			color: theme.colors.blacks[50],
+			background: theme.colors.green,
+			backgroundHover: theme.colors.greens[40],
+		})
+	};
 
-  ${type === 'primary' && buttonVariantSolid({
-    color: 'white',
-    background: theme.colors.blue,
-    backgroundHover: theme.colors.blues[40],
-  })};
+  ${
+		type === "primary" &&
+		buttonVariantSolid({
+			color: "white",
+			background: theme.colors.blue,
+			backgroundHover: theme.colors.blues[40],
+		})
+	};
 
-  ${type === 'danger' && buttonVariantSolid({
-    color: theme.colors.reds[80],
-    background: theme.colors.red,
-    backgroundHover: theme.colors.reds[40],
-  })};
+  ${
+		type === "danger" &&
+		buttonVariantSolid({
+			color: theme.colors.reds[80],
+			background: theme.colors.red,
+			backgroundHover: theme.colors.reds[40],
+		})
+	};
 
-  ${type === 'black' && buttonVariantSolid({
-    color: 'white',
-    background: theme.colors.black[50],
-    backgroundHover: theme.colors.blacks[40],
-  })};
+  ${
+		type === "black" &&
+		buttonVariantSolid({
+			color: "white",
+			background: theme.colors.black[50],
+			backgroundHover: theme.colors.blacks[40],
+		})
+	};
 
-  ${type === 'default' && toolbar && buttonVariantSolid({
-    color: theme.colors.blacks[50],
-    colorHover: theme.colors.black,
-    background: theme.colors.blacks[7],
-    backgroundHover: 'white',
-  })};
+  ${
+		type === "default" &&
+		toolbar &&
+		buttonVariantSolid({
+			color: theme.colors.blacks[50],
+			colorHover: theme.colors.black,
+			background: theme.colors.blacks[7],
+			backgroundHover: "white",
+		})
+	};
 
-  ${(type === 'link') && `
+  ${
+		type === "link" &&
+		`
     font-weight: inherit;
     line-height: inherit;
     text-align: inherit;
@@ -160,38 +178,46 @@ const buttonStyles = ({ size, type, toolbar, colorDisabled }) => `
         margin-right: 0;
       }
     }
-  `};
-`
+  `
+	};
+`;
 
 const ButtonStyled = styled.button`
   ${(props) => buttonStyles(props)}
-`
+`;
 
 const Button = ({ type, children, isSubmit, className, ...others }) => {
-  return (
-    <ButtonStyled
-      htmlType={isSubmit ? 'submit' : null}
-      type={type}
-      className={className}
-      {...others}
-    >
-      {children}
-    </ButtonStyled>
-  )
-}
+	return (
+		<ButtonStyled
+			htmlType={isSubmit ? "submit" : null}
+			type={type}
+			className={className}
+			{...others}
+		>
+			{children}
+		</ButtonStyled>
+	);
+};
 
 Button.defaultProps = {
-  to: null,
-  href: null,
-  isSubmit: false,
-  type: 'default',
-}
+	to: null,
+	href: null,
+	isSubmit: false,
+	type: "default",
+};
 
 Button.propTypes = {
-  isSubmit: PropTypes.bool,
-  type: PropTypes.oneOf(['link', 'primary', 'default', 'cta', 'danger', 'black']),
-  children: PropTypes.node.isRequired,
-  className: PropTypes.string,
-}
+	isSubmit: PropTypes.bool,
+	type: PropTypes.oneOf([
+		"link",
+		"primary",
+		"default",
+		"cta",
+		"danger",
+		"black",
+	]),
+	children: PropTypes.node.isRequired,
+	className: PropTypes.string,
+};
 
-export default Button
+export default Button;

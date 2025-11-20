@@ -1,7 +1,7 @@
-import styled from 'styled-components'
-import theme from 'theme'
+import styled from "styled-components";
+import theme from "theme";
 
-import { ListContainer } from './List'
+import { ListContainer } from "./List";
 
 const Card = styled.div`
   background: white;
@@ -23,6 +23,6 @@ const Card = styled.div`
   > ${ListContainer}:last-child {
     margin-bottom: -20px;
   }
-`
+`;
 
-export default Card
+export default Card;

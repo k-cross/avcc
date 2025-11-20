@@ -1,8 +1,8 @@
-import React from 'react'
-import PropTypes from 'prop-types'
-import styled from 'styled-components'
+import React from "react";
+import PropTypes from "prop-types";
+import styled from "styled-components";
 
-import theme from 'theme'
+import theme from "theme";
 
 const StyledInput = styled.input`
   padding: 10px 14px;
@@ -10,34 +10,33 @@ const StyledInput = styled.input`
   border: 2px solid ${theme.colors.inputBorderColor};
   border-radius: 0;
   font-size: 16px;
-`
+`;
 
 class Input extends React.Component {
-  handleChange = (e) => {
-    const { onChange } = this.props
-    onChange(e.target.value)
-  }
+	handleChange = (e) => {
+		const { onChange } = this.props;
+		onChange(e.target.value);
+	};
 
-  render () {
-    const { value, ...others } = this.props
-    return (
-      <StyledInput
-        {...others}
-        value={value || ''}
-        onChange={this.handleChange}
-      />
-    )
-  }
+	render() {
+		const { value, ...others } = this.props;
+		return (
+			<StyledInput
+				{...others}
+				value={value || ""}
+				onChange={this.handleChange}
+			/>
+		);
+	}
 }
 
-Input.defaultProps = {
-}
+Input.defaultProps = {};
 
 Input.propTypes = {
-  onChange: PropTypes.func,
-  value: PropTypes.string,
-  name: PropTypes.string,
-  placeholder: PropTypes.string,
-}
+	onChange: PropTypes.func,
+	value: PropTypes.string,
+	name: PropTypes.string,
+	placeholder: PropTypes.string,
+};
 
-export default Input
+export default Input;

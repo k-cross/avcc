@@ -1,9 +1,9 @@
-import Card from './Card'
-import List from './List'
+import Card from "./Card";
+import List from "./List";
 
 const Content = {
-  Card,
-  List,
-}
+	Card,
+	List,
+};
 
-export default Content
+export default Content;
